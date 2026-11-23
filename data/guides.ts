@@ -1,5 +1,5 @@
 // data/guides.ts
-// The ten pillar hubs for LoanApp.co.ke (see docs/SILO-PLAN.md section 1). Each
+// The ten pillar hubs for LoanApp.co.ke. Each
 // hub aligns to its tool/decision pillar and renders a child-spoke grid from the
 // blog posts whose `hub` equals the hub slug. Live spokes are pulled at render
 // time from the blog aggregator; `plannedSpokeTitles` is the editorial roadmap.
