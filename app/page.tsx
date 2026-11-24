@@ -1,7 +1,7 @@
 'use client';
 
-import { useState, useMemo } from 'react';
-import { loanApps, formatCurrency, LoanApp } from '@/data/loanApps';
+import { Fragment, useState, useMemo } from 'react';
+import { loanApps, formatCurrency } from '@/data/loanApps';
 import {
   ChevronRight, ChevronDown, Scale, AlertTriangle, ShieldOff, Shield,
   TrendingDown, Calculator, Clock, Zap, Star, ArrowRight, FileText,
@@ -10,8 +10,10 @@ import {
 import { jsonLd, organizationSchema, websiteSchema } from '@/lib/schema';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import LoanCostExamples from '@/components/LoanCostExamples';
+import { formatExampleKES, loanExample, type ExampleTerm } from '@/lib/loan-cost';
 
-type SortField = 'interestRateMonthly' | 'maxAmount' | 'maxTermDays' | 'playStoreRating';
+type SortField = 'maxAmount' | 'maxTermDays';
 type SortOrder = 'asc' | 'desc';
 type CategoryFilter = 'all' | 'mobile-money' | 'bank' | 'fintech';
 
@@ -19,22 +21,22 @@ const TIPS = [
   {
     icon: Scale,
     title: 'Compare Before You Borrow',
-    body: 'Interest rates vary wildly — from 0.67% to 30% monthly. A KES 10,000 loan can cost KES 300 or KES 3,000 in interest depending on the app.',
+    body: 'Compare the repayment total and all charges for the same cash received and the same term.',
   },
   {
     icon: Shield,
-    title: 'Start with Hustler Fund',
-    body: 'At 8% per year (0.67% monthly), Hustler Fund is by far the cheapest option. Start there and build your limit before using other apps.',
+    title: 'Budget for the Cash You Receive',
+    body: 'An approved amount is not always what lands in your wallet. Hustler Fund Personal Loan puts 5% into savings; M-Shwari deducts excise duty upfront.',
   },
   {
     icon: Calculator,
-    title: 'Bank Apps Beat Fintech',
-    body: 'If you have a bank account, Eazzy Loan (Equity) and Timiza (Absa) offer much lower rates than apps like Tala or Branch. Check your bank first.',
+    title: 'Check Your Actual Offer',
+    body: 'A headline rate is not a quote. Check your repayment date, the amount due and any transaction charges before accepting.',
   },
   {
     icon: TrendingDown,
     title: 'Avoid Fuliza for Long Periods',
-    body: 'Fuliza charges daily fees that compound fast. A KES 5,000 Fuliza for 30 days costs ~KES 1,500 in fees. Pay it off quickly or avoid it.',
+    body: 'An overdraft is not the same as a fixed-term loan. Check the provider’s daily fees before relying on it for longer borrowing.',
   },
   {
     icon: ShieldOff,
@@ -60,7 +62,7 @@ const TOOLS = [
     href: '/total-cost-calculator',
     icon: Calculator,
     title: 'True Cost Calculator',
-    body: 'All apps compared — including hidden fees, insurance & excise duty',
+    body: 'Documented wallet proceeds, repayment and borrowing costs for two products',
     cta: 'Calculate true cost',
   },
   {
@@ -73,9 +75,10 @@ const TOOLS = [
 ];
 
 export default function Home() {
-  const [loanAmount, setLoanAmount]       = useState<number>(5000);
-  const [loanTerm, setLoanTerm]           = useState<number>(30);
-  const [sortField, setSortField]         = useState<SortField>('interestRateMonthly');
+  const [amount, setAmount]               = useState('5000');
+  const [loanTerm, setLoanTerm]           = useState<ExampleTerm>(null);
+  const loanAmount = Number(amount);
+  const [sortField, setSortField]         = useState<SortField | null>(null);
   const [sortOrder, setSortOrder]         = useState<SortOrder>('asc');
   const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>('all');
   const [expandedApp, setExpandedApp]     = useState<string | null>(null);
@@ -84,19 +87,15 @@ export default function Home() {
     let apps = [...loanApps];
     if (categoryFilter !== 'all') apps = apps.filter(a => a.category === categoryFilter);
     apps = apps.filter(a => a.minAmount <= loanAmount && a.maxAmount >= loanAmount);
+    const field = sortField;
     apps.sort((a, b) => {
-      const aVal = a[sortField] as number;
-      const bVal = b[sortField] as number;
+      if (!field) return a.name.localeCompare(b.name);
+      const aVal = a[field] as number;
+      const bVal = b[field] as number;
       return sortOrder === 'asc' ? aVal - bVal : bVal - aVal;
     });
     return apps;
   }, [categoryFilter, loanAmount, sortField, sortOrder]);
-
-  const calculateRepayment = (app: LoanApp, amount: number, days: number) => {
-    const months = days / 30;
-    const interest = amount * (app.interestRateMonthly / 100) * months;
-    return amount + interest;
-  };
 
   const handleSort = (field: SortField) => {
     if (sortField === field) setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
@@ -123,10 +122,10 @@ export default function Home() {
               Compare Loan<br />Apps in Kenya.
             </h1>
             <h2 className="text-xl md:text-2xl text-gray-600 mb-8 font-serif italic leading-snug">
-              Find the cheapest mobile loans. Analyze interest rates, limits, and hidden fees across Kenya&apos;s top lending platforms.
+              Explore Kenya’s mobile loan products, their advertised terms and how much cash you may receive.
             </h2>
             <p className="text-gray-600 max-w-lg leading-relaxed mb-10">
-              Interest rates on mobile loans vary wildly—from 0.67% to over 30% per month. Calculate exactly what you owe before you borrow and protect your CRB rating.
+              Compare the same term and cash received, not just the advertised rate. Use the documented examples to see why the approved amount, wallet deposit and repayment can differ.
             </p>
             <div className="flex flex-wrap gap-4">
               <a href="#compare" className="relative group px-8 py-4 overflow-hidden border-2 border-black font-mono font-bold uppercase text-sm">
@@ -142,50 +141,8 @@ export default function Home() {
           {/* Right — live calculator widget */}
           <div className="border-2 border-black p-6 sm:p-10 bg-gray-50 relative group hover:shadow-brutal transition-all duration-300">
             <div className="absolute top-0 left-0 w-full h-2 bg-black group-hover:bg-emerald-600 transition-colors duration-300" />
-            <h3 className="font-serif text-2xl font-bold mb-8">Real-Time Cost Calculator</h3>
-            <div className="mb-8">
-              <label className="block font-mono text-xs font-bold uppercase tracking-widest mb-3 text-gray-500">Principal Amount (KES)</label>
-              <div className="flex items-center border-b-2 border-black focus-within:border-emerald-600 transition-colors">
-                <span className="font-mono text-2xl font-bold mr-2 text-gray-400">KES</span>
-                <input
-                  type="number"
-                  value={loanAmount}
-                  onChange={(e) => setLoanAmount(Number(e.target.value))}
-                  className="w-full bg-transparent text-4xl sm:text-5xl font-mono focus:outline-none py-2"
-                />
-              </div>
-            </div>
-            <div className="mb-8">
-              <label className="block font-mono text-xs font-bold uppercase tracking-widest mb-3 text-gray-500">Loan Term (Days)</label>
-              <input
-                type="number"
-                value={loanTerm}
-                onChange={(e) => setLoanTerm(Number(e.target.value))}
-                className="w-full bg-transparent border-b-2 border-black text-4xl sm:text-5xl font-mono focus:outline-none focus:border-emerald-600 transition-colors py-2"
-              />
-            </div>
-            {/* Live preview — cheapest 3 */}
-            <div className="border-t-2 border-black pt-6">
-              <p className="font-mono text-xs font-bold uppercase tracking-widest text-gray-500 mb-4">Cheapest options for your amount:</p>
-              <div className="space-y-2">
-                {filteredAndSortedApps.slice(0, 3).map((app, i) => {
-                  const repay = calculateRepayment(app, loanAmount, Math.min(loanTerm, app.maxTermDays));
-                  return (
-                    <div key={app.id} className="flex items-center justify-between py-2 border-b border-gray-200">
-                      <div className="flex items-center gap-3">
-                        <span className="font-mono text-xs text-gray-400 w-4">{i + 1}.</span>
-                        <span className="font-serif font-bold text-gray-900 text-sm">{app.name}</span>
-                        <span className="font-mono text-xs text-gray-400">{app.interestRate}</span>
-                      </div>
-                      <span className="font-mono font-bold text-gray-900 text-sm">{formatCurrency(repay)}</span>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-            <p className="font-mono text-xs text-gray-400 uppercase mt-4 leading-relaxed">
-              * Estimates based on advertised flat rates. APR may vary by credit profile.
-            </p>
+            <h3 className="font-serif text-2xl font-bold mb-6">Loan cost examples</h3>
+            <LoanCostExamples amount={amount} onAmountChange={setAmount} term={loanTerm} onTermChange={setLoanTerm} />
           </div>
         </div>
       </section>
@@ -196,9 +153,9 @@ export default function Home() {
           <div className="grid grid-cols-2 md:grid-cols-4 divide-x-2 divide-black">
             {[
               { value: '12+',     label: 'Loan Apps Compared' },
-              { value: '0.67%',   label: 'Lowest Monthly Rate' },
-              { value: 'KES 3M',  label: 'Highest Limit' },
-              { value: 'Instant', label: 'Fastest Disbursement' },
+              { value: '2',       label: 'Documented cost examples' },
+              { value: 'KES',    label: 'Kenyan shillings' },
+              { value: '14 / 30', label: 'Example terms in days' },
             ].map((stat) => (
               <div key={stat.label} className="py-8 text-center">
                 <div className="text-4xl md:text-5xl font-serif font-bold text-gray-900 mb-1">{stat.value}</div>
@@ -217,10 +174,10 @@ export default function Home() {
           <div className="flex flex-col md:flex-row justify-between items-end mb-10 gap-4 border-b-2 border-black pb-6">
             <div>
               <h2 className="text-4xl font-serif font-bold text-gray-900 mb-2">The Kenya Loan Index</h2>
-              <p className="text-gray-600">Comprehensive comparison of mobile lending rates — Updated 2026.</p>
+              <p className="text-gray-600">A product directory, not a cost ranking. Listed rates use different units and do not include all charges.</p>
             </div>
             <div className="font-mono text-sm font-bold uppercase bg-black text-white px-4 py-2 whitespace-nowrap">
-              Base: {formatCurrency(loanAmount)} / {loanTerm} days
+              Approved amount: {formatCurrency(loanAmount)}
             </div>
           </div>
 
@@ -232,24 +189,16 @@ export default function Home() {
                 <label className="block font-mono text-xs font-bold uppercase tracking-widest text-gray-500 mb-3">
                   Loan Amount — {formatCurrency(loanAmount)}
                 </label>
-                <input type="range" min="500" max="100000" step="500" value={loanAmount}
-                  onChange={(e) => setLoanAmount(Number(e.target.value))}
+                <input type="range" min="100" max="50000" step="1" value={Math.min(50000, Math.max(100, loanAmount))}
+                  onChange={(e) => setAmount(e.target.value)}
                   className="w-full cursor-pointer" />
                 <div className="flex justify-between font-mono text-xs text-gray-400 mt-1">
-                  <span>KES 500</span><span>KES 100,000</span>
+                  <span>KES 100</span><span>KES 50,000</span>
                 </div>
               </div>
-              <div>
-                <label className="block font-mono text-xs font-bold uppercase tracking-widest text-gray-500 mb-3">
-                  Loan Term — {loanTerm} days
-                </label>
-                <input type="range" min="7" max="180" step="7" value={loanTerm}
-                  onChange={(e) => setLoanTerm(Number(e.target.value))}
-                  className="w-full cursor-pointer" />
-                <div className="flex justify-between font-mono text-xs text-gray-400 mt-1">
-                  <span>7 days</span><span>180 days</span>
-                </div>
-              </div>
+              <p className="self-center text-sm text-gray-700">
+                Estimates appear only for documented products and the term selected above. Other products require a lender quote.
+              </p>
             </div>
           </div>
 
@@ -276,10 +225,7 @@ export default function Home() {
               <thead>
                 <tr className="bg-black text-white">
                   <th className="p-4 text-left font-bold uppercase tracking-wider">Institution</th>
-                  <th className="p-4 text-left font-bold uppercase tracking-wider cursor-pointer hover:bg-gray-800"
-                    onClick={() => handleSort('interestRateMonthly')}>
-                    Rate/Mo{sortArrow('interestRateMonthly')}
-                  </th>
+                  <th className="p-4 text-left font-bold uppercase tracking-wider">Advertised rate or fee</th>
                   <th className="p-4 text-right font-bold uppercase tracking-wider cursor-pointer hover:bg-gray-800"
                     onClick={() => handleSort('maxAmount')}>
                     Max Limit{sortArrow('maxAmount')}
@@ -289,22 +235,17 @@ export default function Home() {
                     Term{sortArrow('maxTermDays')}
                   </th>
                   <th className="p-4 text-left font-bold uppercase tracking-wider">Speed</th>
-                  <th className="p-4 text-right font-bold uppercase tracking-wider bg-emerald-900 cursor-pointer hover:bg-emerald-800"
-                    onClick={() => handleSort('playStoreRating')}>
-                    Est. Repayment{sortArrow('playStoreRating')}
-                  </th>
+                  <th className="p-4 text-right font-bold uppercase tracking-wider">Estimated repayment</th>
                 </tr>
               </thead>
               <tbody>
-                {filteredAndSortedApps.map((app, index) => {
-                  const repayment = calculateRepayment(app, loanAmount, Math.min(loanTerm, app.maxTermDays));
+                {filteredAndSortedApps.map((app) => {
+                  const example = loanExample(app.id, loanAmount, loanTerm);
                   const isExpanded = expandedApp === app.id;
-                  const isCheapest = index === 0;
 
                   return (
-                    <>
+                    <Fragment key={app.id}>
                       <tr
-                        key={app.id}
                         onClick={() => setExpandedApp(isExpanded ? null : app.id)}
                         className="border-b-2 border-black hover:bg-emerald-50 transition-colors duration-200 cursor-pointer group"
                       >
@@ -317,11 +258,6 @@ export default function Home() {
                               <div className="font-bold font-serif text-base text-gray-900">{app.name}</div>
                               <div className="text-gray-500 text-xs capitalize">{app.category.replace('-', ' ')}</div>
                             </div>
-                            {isCheapest && (
-                              <span className="text-[10px] bg-emerald-100 text-emerald-800 px-2 py-0.5 border border-emerald-300 uppercase tracking-wider">
-                                Cheapest
-                              </span>
-                            )}
                             {app.id === 'okash' && (
                               <span className="text-[10px] bg-red-100 text-red-800 px-2 py-0.5 border border-red-300 uppercase tracking-wider">
                                 Flagged
@@ -330,13 +266,7 @@ export default function Home() {
                           </div>
                         </td>
                         <td className="p-4 border-r-2 border-black">
-                          <span className={`font-bold ${
-                            app.interestRateMonthly < 5 ? 'text-emerald-700'
-                            : app.interestRateMonthly < 15 ? 'text-amber-600'
-                            : 'text-red-600'
-                          }`}>
-                            {app.interestRate}
-                          </span>
+                          <span className="font-bold">{app.interestRate}</span>
                         </td>
                         <td className="p-4 border-r-2 border-black text-right text-gray-700">{formatCurrency(app.maxAmount)}</td>
                         <td className="p-4 border-r-2 border-black text-gray-700">{app.loanTerm}</td>
@@ -347,7 +277,7 @@ export default function Home() {
                           </span>
                         </td>
                         <td className="p-4 text-right text-emerald-700 font-bold text-base bg-emerald-50/40 group-hover:bg-emerald-100 transition-colors">
-                          {formatCurrency(repayment)}
+                          {example ? <>{formatExampleKES(example.repayment)}<span className="block text-xs font-normal text-gray-600">{example.term} days</span></> : <span className="text-xs font-normal text-gray-700">No estimate</span>}
                         </td>
                       </tr>
 
@@ -403,7 +333,7 @@ export default function Home() {
                           </td>
                         </tr>
                       )}
-                    </>
+                    </Fragment>
                   );
                 })}
               </tbody>
@@ -423,7 +353,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto">
           <div className="mb-10">
             <h2 className="text-3xl font-serif font-bold text-gray-900 mb-2">Smart Borrowing Tools</h2>
-            <p className="text-gray-600">Find your best loan, see the true cost, and check your CRB risk</p>
+            <p className="text-gray-600">Explore borrowing options, calculate documented costs and check your CRB risk</p>
           </div>
           <div className="grid md:grid-cols-3 gap-4">
             {TOOLS.map((tool) => (

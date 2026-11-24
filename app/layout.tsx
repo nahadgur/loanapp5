@@ -21,12 +21,12 @@ export const metadata: Metadata = {
   // canonical Google is left to pick a host for every page itself.
   metadataBase: new URL('https://www.loanapp.co.ke'),
   alternates: { canonical: '/' },
-  title: 'LoanApp.co.ke - Compare Loan Apps in Kenya | Find the Cheapest Rates',
-  description: "Compare interest rates, limits, and terms across 12+ loan apps in Kenya. Calculate exactly what you'll pay back with M-Shwari, Tala, Branch, Fuliza, Hustler Fund, and more.",
-  keywords: 'loan apps Kenya, M-Pesa loans, Tala, Branch, M-Shwari, Fuliza, Hustler Fund, KCB M-Pesa, loan comparison Kenya, cheapest loans Kenya',
+  title: 'LoanApp.co.ke - Compare Loan Apps in Kenya | Rates, Terms and Costs',
+  description: "Compare interest rates, limits, and terms across 12+ loan apps in Kenya. See documented wallet proceeds and repayments for M-Shwari and Hustler Fund.",
+  keywords: 'loan apps Kenya, M-Pesa loans, Tala, Branch, M-Shwari, Fuliza, Hustler Fund, KCB M-Pesa, loan comparison Kenya, loan costs Kenya',
   openGraph: {
     title: 'LoanApp.co.ke - Compare Loan Apps in Kenya',
-    description: 'Find the cheapest loan in Kenya. Compare interest rates across 12+ apps.',
+    description: 'Explore Kenyan loan products, advertised rates and documented repayment examples.',
     type: 'website',
     siteName: 'LoanApp.co.ke',
     url: 'https://www.loanapp.co.ke/',
