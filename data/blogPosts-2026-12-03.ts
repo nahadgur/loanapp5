@@ -1,7 +1,32 @@
 import type { BlogPost } from './blogPosts';
 
-// Approved LoanApp queue items 25, 37, 47, 24 and 86.
+// Approved LoanApp queue items 86, 25, 47, 37 and 24.
 export const loanAppDecember3Posts: BlogPost[] = [
+  {
+    "slug": "borrowing-ksh-5000-weekly-stock-profit-kenya",
+    "title": "I Borrow KSh 5,000 Every Week to Buy Stock. Am I Actually Making Money?",
+    "metaTitle": "Borrowing KSh 5,000 Each Week for Stock: Is It Profitable?",
+    "metaDescription": "Use two simple weekly checks for a Kenyan shop: profit after the loan charge, and cash available on the repayment day.",
+    "excerpt": "Selling the stock at a markup isn’t enough. Check profit after borrowing costs and cash in hand on the due date.",
+    "category": "Small Business",
+    "hub": "loan-types-use-cases",
+    "id": 2026120304,
+    "featuredImage": "/images/editorial/borrowing-ksh-5000-weekly-stock-profit-kenya.webp",
+    "featuredImageAlt": "A grocery vendor’s hands tallying stock beside crates of vegetables",
+    "featuredImageCredit": "AI-generated editorial illustration for LoanApp.co.ke. It does not show a real customer, account or lender.",
+    "status": "published",
+    "draft": false,
+    "publishedAt": "2026-12-03T17:00:00.000Z",
+    "lastReviewedAt": "2026-12-03T17:00:00.000Z",
+    "content": "<p>Your stall sells out most weeks, but the loan is due before every customer has paid. The business can be profitable on paper and still need another advance to make the next repayment. Test both outcomes before you decide whether to repeat the same order.</p>\n<h2>Test 1: Did this stock earn anything after finance costs?</h2>\n<p>Illustration only. You borrow KSh 5,000 and spend it all on stock. You sell the batch for KSh 6,200. Transport, packaging and spoilage costs total KSh 550 and borrowing costs KSh 350. That leaves KSh 300 before other overhead and any applicable taxes: 6,200 minus 5,000 minus 550 minus 350. The KSh 5,000 cost of stock is already in that calculation. Don’t subtract the principal again when checking profit.</p>\n<p>At the same costs, sales of KSh 5,900 cover the stock, operating costs and loan charge, without paying you anything. If you cannot clear that sales level without selling to unreliable customers or discounting late in the week, run the calculation again on a slower week before reordering.</p>\n<h2>Test 2: Will the money be there when the loan is due?</h2>\n<p>Suppose customers have paid only KSh 4,800 by the due date, and the KSh 550 operating costs have already come out of that cash. You have KSh 4,250 against KSh 5,350 due, a cash shortfall of KSh 1,100 for that week if there is no other available cash. The profit calculation above assumes all sales are collected.</p>\n<h2>Change the order size before making debt routine</h2>\n<p>Test a smaller batch of faster-selling items, negotiate a smaller delivery, or reserve cash from collections for the next order. Keep customer credit out of your ‘cash in hand’ column. Where a borrowing option remains under consideration, read the actual written rate, fees and due date. The <a href=\"https://www.costofcredit.co.ke/site/downloads\">Kenya Bankers Association and CBK cost-of-credit resource</a> explains the role of fees in bank credit; ask the lender for the terms of your own offer. Our <a href=\"/guides/sacco-vs-digital\">SACCO versus digital credit guide</a> can help frame a comparison, but waiting periods, terms and availability differ.</p>",
+    "faqs": [
+      {
+        "question": "Does repaying the loan principal reduce profit twice?",
+        "answer": "No. Track the principal in cash flow. When the profit calculation already includes the cost of stock purchased with that principal, don't count it again as a finance expense."
+      }
+    ],
+    "canonicalPath": "/blog/borrowing-ksh-5000-weekly-stock-profit-kenya"
+  },
   {
     "slug": "compare-upfront-vs-later-loan-fees-kenya",
     "title": "How to Compare a Loan That Deducts Fees Upfront With One That Charges Later",
@@ -30,31 +55,6 @@ export const loanAppDecember3Posts: BlogPost[] = [
       }
     ],
     "canonicalPath": "/blog/compare-upfront-vs-later-loan-fees-kenya"
-  },
-  {
-    "slug": "work-out-total-owed-across-loan-apps-kenya",
-    "title": "How to Work Out Exactly How Much Money You Owe Across Multiple Loan Apps",
-    "metaTitle": "Work Out Your Total Across Multiple Loan Apps in Kenya",
-    "metaDescription": "Reconcile your lender statements and M-PESA records, separate balances from next payments, and calculate the total without counting the same loan twice.",
-    "excerpt": "Build one list you can reconcile with official lender records. A payment confirmation and a current balance are not the same thing.",
-    "category": "Budgeting",
-    "hub": "loan-types-use-cases",
-    "id": 2026120301,
-    "featuredImage": "/images/editorial/work-out-total-owed-across-loan-apps-kenya.webp",
-    "featuredImageAlt": "An adult sorting bills next to a wallet and calculator at a home desk",
-    "featuredImageCredit": "AI-generated editorial illustration for LoanApp.co.ke. It does not show a real customer, account or lender.",
-    "status": "published",
-    "draft": false,
-    "publishedAt": "2026-12-03T17:00:00.000Z",
-    "lastReviewedAt": "2026-12-03T17:00:00.000Z",
-    "content": "<p>Three apps say you owe something, one recent payment is missing, and two messages appear to be from the same lender. Before paying again or applying for another loan, get one reliable list of what you owe and which payments are due first.</p>\n<h2>Use loan references, not app icons</h2>\n<p>Open each lender separately using its verified app or support channel. Record the legal lender name, the account reference or its last few digits in a private list, the next scheduled amount, exact due date, and the balance or payoff figure with its as-of date. If two messages point to one agreement, keep one entry, not two. Two different agreements from the same company still get separate lines.</p>\n<p>When a wallet payment is missing, match its reference, recipient, date and amount to your loan statement. You can retrieve records using <a href=\"https://www.safaricom.co.ke/images/Downloads/M-PESA_App_Manual.pdf\">Safaricom’s M-PESA app manual</a>. A transfer confirmation shows money moved; it does not establish that a lender applied it to the loan. Keep the reference privately and raise a query through the verified lender channel. Do not subtract a pending payment until you know whether it is already in the reported balance.</p>\n<h2>Make two totals, not one</h2>\n<p>Example only: three verified balances are KSh 3,100, KSh 1,850 and KSh 900 as of today. The confirmed total owed is KSh 5,850. If only KSh 1,200 and KSh 900 fall due before payday, the near-term payments total KSh 2,100. You still owe the remainder, but it belongs on a different line in your budget.</p>\n<p>If one lender cannot confirm the balance, show what’s known as a subtotal and list the disputed amount separately. Refresh the figures before acting because fees, adjustments and payments can change them. Don’t post your statements in a public group or share wallet credentials.</p>\n<p>If you are already short, see <a href=\"/blog/what-to-do-if-you-cant-pay-loan-app-today-kenya\">what to check when you can’t pay today</a> and ask the lender what it will agree in writing before taking a replacement loan.</p>",
-    "faqs": [
-      {
-        "question": "Why did my balance not fall by the amount I paid?",
-        "answer": "Check how the lender allocated the payment and whether it was applied. Request a dated breakdown if the figures do not reconcile."
-      }
-    ],
-    "canonicalPath": "/blog/work-out-total-owed-across-loan-apps-kenya"
   },
   {
     "slug": "spot-fake-loan-approval-sms-kenya",
@@ -86,6 +86,31 @@ export const loanAppDecember3Posts: BlogPost[] = [
     "canonicalPath": "/blog/spot-fake-loan-approval-sms-kenya"
   },
   {
+    "slug": "work-out-total-owed-across-loan-apps-kenya",
+    "title": "How to Work Out Exactly How Much Money You Owe Across Multiple Loan Apps",
+    "metaTitle": "Work Out Your Total Across Multiple Loan Apps in Kenya",
+    "metaDescription": "Reconcile your lender statements and M-PESA records, separate balances from next payments, and calculate the total without counting the same loan twice.",
+    "excerpt": "Build one list you can reconcile with official lender records. A payment confirmation and a current balance are not the same thing.",
+    "category": "Budgeting",
+    "hub": "loan-types-use-cases",
+    "id": 2026120301,
+    "featuredImage": "/images/editorial/work-out-total-owed-across-loan-apps-kenya.webp",
+    "featuredImageAlt": "An adult sorting bills next to a wallet and calculator at a home desk",
+    "featuredImageCredit": "AI-generated editorial illustration for LoanApp.co.ke. It does not show a real customer, account or lender.",
+    "status": "published",
+    "draft": false,
+    "publishedAt": "2026-12-03T17:00:00.000Z",
+    "lastReviewedAt": "2026-12-03T17:00:00.000Z",
+    "content": "<p>Three apps say you owe something, one recent payment is missing, and two messages appear to be from the same lender. Before paying again or applying for another loan, get one reliable list of what you owe and which payments are due first.</p>\n<h2>Use loan references, not app icons</h2>\n<p>Open each lender separately using its verified app or support channel. Record the legal lender name, the account reference or its last few digits in a private list, the next scheduled amount, exact due date, and the balance or payoff figure with its as-of date. If two messages point to one agreement, keep one entry, not two. Two different agreements from the same company still get separate lines.</p>\n<p>When a wallet payment is missing, match its reference, recipient, date and amount to your loan statement. You can retrieve records using <a href=\"https://www.safaricom.co.ke/images/Downloads/M-PESA_App_Manual.pdf\">Safaricom’s M-PESA app manual</a>. A transfer confirmation shows money moved; it does not establish that a lender applied it to the loan. Keep the reference privately and raise a query through the verified lender channel. Do not subtract a pending payment until you know whether it is already in the reported balance.</p>\n<h2>Make two totals, not one</h2>\n<p>Example only: three verified balances are KSh 3,100, KSh 1,850 and KSh 900 as of today. The confirmed total owed is KSh 5,850. If only KSh 1,200 and KSh 900 fall due before payday, the near-term payments total KSh 2,100. You still owe the remainder, but it belongs on a different line in your budget.</p>\n<p>If one lender cannot confirm the balance, show what’s known as a subtotal and list the disputed amount separately. Refresh the figures before acting because fees, adjustments and payments can change them. Don’t post your statements in a public group or share wallet credentials.</p>\n<p>If you are already short, see <a href=\"/blog/what-to-do-if-you-cant-pay-loan-app-today-kenya\">what to check when you can’t pay today</a> and ask the lender what it will agree in writing before taking a replacement loan.</p>",
+    "faqs": [
+      {
+        "question": "Why did my balance not fall by the amount I paid?",
+        "answer": "Check how the lender allocated the payment and whether it was applied. Request a dated breakdown if the figures do not reconcile."
+      }
+    ],
+    "canonicalPath": "/blog/work-out-total-owed-across-loan-apps-kenya"
+  },
+  {
     "slug": "mpesa-transaction-charges-cost-of-borrowing-kenya",
     "title": "What Your M-Pesa Transaction Charges Add to the Cost of Borrowing",
     "metaTitle": "What M-PESA Charges Add to Your Loan Cost",
@@ -109,30 +134,5 @@ export const loanAppDecember3Posts: BlogPost[] = [
       }
     ],
     "canonicalPath": "/blog/mpesa-transaction-charges-cost-of-borrowing-kenya"
-  },
-  {
-    "slug": "borrowing-ksh-5000-weekly-stock-profit-kenya",
-    "title": "I Borrow KSh 5,000 Every Week to Buy Stock. Am I Actually Making Money?",
-    "metaTitle": "Borrowing KSh 5,000 Each Week for Stock: Is It Profitable?",
-    "metaDescription": "Use two simple weekly checks for a Kenyan shop: profit after the loan charge, and cash available on the repayment day.",
-    "excerpt": "Selling the stock at a markup isn’t enough. Check profit after borrowing costs and cash in hand on the due date.",
-    "category": "Small Business",
-    "hub": "loan-types-use-cases",
-    "id": 2026120304,
-    "featuredImage": "/images/editorial/borrowing-ksh-5000-weekly-stock-profit-kenya.webp",
-    "featuredImageAlt": "A grocery vendor’s hands tallying stock beside crates of vegetables",
-    "featuredImageCredit": "AI-generated editorial illustration for LoanApp.co.ke. It does not show a real customer, account or lender.",
-    "status": "published",
-    "draft": false,
-    "publishedAt": "2026-12-03T17:00:00.000Z",
-    "lastReviewedAt": "2026-12-03T17:00:00.000Z",
-    "content": "<p>Your stall sells out most weeks, but the loan is due before every customer has paid. The business can be profitable on paper and still need another advance to make the next repayment. Test both outcomes before you decide whether to repeat the same order.</p>\n<h2>Test 1: Did this stock earn anything after finance costs?</h2>\n<p>Illustration only. You borrow KSh 5,000 and spend it all on stock. You sell the batch for KSh 6,200. Transport, packaging and spoilage costs total KSh 550 and borrowing costs KSh 350. That leaves KSh 300 before other overhead and any applicable taxes: 6,200 minus 5,000 minus 550 minus 350. The KSh 5,000 cost of stock is already in that calculation. Don’t subtract the principal again when checking profit.</p>\n<p>At the same costs, sales of KSh 5,900 cover the stock, operating costs and loan charge, without paying you anything. If you cannot clear that sales level without selling to unreliable customers or discounting late in the week, run the calculation again on a slower week before reordering.</p>\n<h2>Test 2: Will the money be there when the loan is due?</h2>\n<p>Suppose customers have paid only KSh 4,800 by the due date, and the KSh 550 operating costs have already come out of that cash. You have KSh 4,250 against KSh 5,350 due, a cash shortfall of KSh 1,100 for that week if there is no other available cash. The profit calculation above assumes all sales are collected.</p>\n<h2>Change the order size before making debt routine</h2>\n<p>Test a smaller batch of faster-selling items, negotiate a smaller delivery, or reserve cash from collections for the next order. Keep customer credit out of your ‘cash in hand’ column. Where a borrowing option remains under consideration, read the actual written rate, fees and due date. The <a href=\"https://www.costofcredit.co.ke/site/downloads\">Kenya Bankers Association and CBK cost-of-credit resource</a> explains the role of fees in bank credit; ask the lender for the terms of your own offer. Our <a href=\"/guides/sacco-vs-digital\">SACCO versus digital credit guide</a> can help frame a comparison, but waiting periods, terms and availability differ.</p>",
-    "faqs": [
-      {
-        "question": "Does repaying the loan principal reduce profit twice?",
-        "answer": "No. Track the principal in cash flow. When the profit calculation already includes the cost of stock purchased with that principal, don't count it again as a finance expense."
-      }
-    ],
-    "canonicalPath": "/blog/borrowing-ksh-5000-weekly-stock-profit-kenya"
   }
 ];
