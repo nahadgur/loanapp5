@@ -8,6 +8,9 @@ export interface BlogPost {
   metaDescription: string;
   category: string;
   featuredImage: string | null;
+  featuredImageAlt?: string;
+  featuredImageCredit?: string;
+  canonicalPath?: `/blog/${string}`;
   status: string;
   publishedAt: string;
   /** Parent hub slug (see data/guides.ts). Empty string = unmapped. Resolved
