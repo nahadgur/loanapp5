@@ -39,11 +39,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${post.metaTitle} | LoanApp.co.ke`,
     description: post.metaDescription,
+    ...(post.canonicalPath ? { alternates: { canonical: `${SITE_URL}${post.canonicalPath}` } } : {}),
     openGraph: {
       title: post.metaTitle,
       description: post.metaDescription,
       type: 'article',
-      images: post.featuredImage ? [post.featuredImage] : [],
+      images: post.featuredImage ? [{ url: post.featuredImage.startsWith('/') ? `${SITE_URL}${post.featuredImage}` : post.featuredImage, alt: post.featuredImageAlt ?? post.title }] : [],
     },
   };
 }
@@ -148,13 +149,14 @@ export default async function BlogPostPage({ params }: Props) {
 
         {/* Featured Image */}
         {post.featuredImage && (
-          <div className="mb-10 overflow-hidden">
+          <figure className="mb-10 overflow-hidden">
             <img
               src={post.featuredImage}
-              alt={post.title}
+              alt={post.featuredImageAlt || post.title}
               className="w-full"
             />
-          </div>
+            {post.featuredImageCredit && <figcaption className="mt-2 text-sm text-gray-600">{post.featuredImageCredit}</figcaption>}
+          </figure>
         )}
 
         {/* Content */}
