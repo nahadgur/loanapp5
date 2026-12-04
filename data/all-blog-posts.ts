@@ -4,6 +4,8 @@ import { blogPosts3B } from './blogPosts-3b'
 import { blogPosts3C } from './blogPosts-3c'
 import { loanAppDecember3Posts } from './blogPosts-2026-12-03'
 
+import { loanAppDecember4Posts } from './blogPosts-2026-12-04'
+
 export type { BlogPost }
 
 // ── Hub mapping (see data/guides.ts) ──────────────────────────────────────
@@ -91,6 +93,7 @@ const HUB_MAP: Record<string, string> = {
 }
 
 const rawPosts: BlogPost[] = [
+  ...loanAppDecember4Posts,
   ...loanAppDecember3Posts,
   ...blogPosts3C,
   ...blogPosts3B,
