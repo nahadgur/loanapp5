@@ -46,7 +46,8 @@ export default function BlogPage() {
 
   const categorised = CATEGORY_CONFIG.map(cat => ({
     ...cat,
-    posts: posts.filter(p => cat.filter(p.title)),
+    posts: posts.filter(p => cat.filter(p.title) ||
+      (cat.key === 'faqs' && p.slug === 'fuliza-pay-electricity-bill-kenya')),
   }));
 
   const featured = posts.slice(0, 3);
