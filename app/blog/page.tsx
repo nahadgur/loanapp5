@@ -47,7 +47,11 @@ export default function BlogPage() {
   const categorised = CATEGORY_CONFIG.map(cat => ({
     ...cat,
     posts: posts.filter(p => cat.filter(p.title) ||
-      (cat.key === 'faqs' && p.slug === 'fuliza-pay-electricity-bill-kenya')),
+      (cat.key === 'faqs' && [
+        'fuliza-pay-electricity-bill-kenya',
+        'borrow-money-for-job-interview-nairobi',
+        'boda-boda-motorbike-repair-loan-kenya',
+      ].includes(p.slug))),
   }));
 
   const featured = posts.slice(0, 3);
