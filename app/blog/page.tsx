@@ -51,6 +51,8 @@ export default function BlogPage() {
         'fuliza-pay-electricity-bill-kenya',
         'borrow-money-for-job-interview-nairobi',
         'boda-boda-motorbike-repair-loan-kenya',
+        'pay-to-increase-loan-limit-kenya',
+        'mobile-loan-university-accommodation-kenya',
       ].includes(p.slug))),
   }));
 
