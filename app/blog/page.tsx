@@ -53,6 +53,7 @@ export default function BlogPage() {
         'boda-boda-motorbike-repair-loan-kenya',
         'pay-to-increase-loan-limit-kenya',
         'mobile-loan-university-accommodation-kenya',
+        'christmas-borrowing-january-budget-kenya',
       ].includes(p.slug))),
   }));
 
