@@ -54,6 +54,7 @@ export default function BlogPage() {
         'pay-to-increase-loan-limit-kenya',
         'mobile-loan-university-accommodation-kenya',
         'christmas-borrowing-january-budget-kenya',
+        'personal-loan-app-to-fund-small-business-kenya',
       ].includes(p.slug))),
   }));
 
