@@ -55,6 +55,11 @@ export default function BlogPage() {
         'mobile-loan-university-accommodation-kenya',
         'christmas-borrowing-january-budget-kenya',
         'personal-loan-app-to-fund-small-business-kenya',
+        'afford-smartphone-mobile-credit-kenya',
+        'pay-to-remove-crb-listing-scam-kenya',
+        'mobile-loan-repayments-on-unpaid-leave-kenya',
+        'family-asks-you-to-take-mobile-loan-kenya',
+        'using-fuliza-for-groceries-every-week-kenya',
       ].includes(p.slug))),
   }));
 
