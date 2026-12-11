@@ -1,3 +1,4 @@
+import { loanAppDecember11Posts } from './blogPosts-2026-12-11'
 import { loanAppDecember10Posts } from './blogPosts-2026-12-10'
 import { loanAppDecember9Posts } from './blogPosts-2026-12-09'
 import { loanAppDecember8Posts } from './blogPosts-2026-12-08'
@@ -99,6 +100,7 @@ const HUB_MAP: Record<string, string> = {
 }
 
 const rawPosts: BlogPost[] = [
+  ...loanAppDecember11Posts,
   ...loanAppDecember10Posts,
   ...loanAppDecember9Posts,
   ...loanAppDecember8Posts,
