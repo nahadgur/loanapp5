@@ -60,6 +60,8 @@ export default function BlogPage() {
         'mobile-loan-repayments-on-unpaid-leave-kenya',
         'family-asks-you-to-take-mobile-loan-kenya',
         'using-fuliza-for-groceries-every-week-kenya',
+        'wait-until-payday-instead-of-borrowing-kenya',
+        'borrowing-to-relocate-from-nairobi-kenya',
       ].includes(p.slug))),
   }));
 
