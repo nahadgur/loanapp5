@@ -62,6 +62,8 @@ export default function BlogPage() {
         'using-fuliza-for-groceries-every-week-kenya',
         'wait-until-payday-instead-of-borrowing-kenya',
         'borrowing-to-relocate-from-nairobi-kenya',
+        'five-mobile-loan-apps-where-to-start-kenya',
+        'annual-bonus-clear-mobile-loans-kenya',
       ].includes(p.slug))),
   }));
 
