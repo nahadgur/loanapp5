@@ -64,6 +64,7 @@ export default function BlogPage() {
         'borrowing-to-relocate-from-nairobi-kenya',
         'five-mobile-loan-apps-where-to-start-kenya',
         'annual-bonus-clear-mobile-loans-kenya',
+        'help-relative-with-existing-debt-kenya',
       ].includes(p.slug))),
   }));
 
