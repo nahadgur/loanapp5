@@ -65,6 +65,11 @@ export default function BlogPage() {
         'five-mobile-loan-apps-where-to-start-kenya',
         'annual-bonus-clear-mobile-loans-kenya',
         'help-relative-with-existing-debt-kenya',
+        'longer-mobile-loan-term-more-expensive-kenya',
+        'payday-leaves-you-needing-another-loan-kenya',
+        'check-before-borrowing-new-sim-kenya',
+        'borrowing-for-stock-can-leave-business-worse-off-kenya',
+        'fastest-mobile-loan-not-best-kenya',
       ].includes(p.slug))),
   }));
 
