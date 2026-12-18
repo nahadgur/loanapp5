@@ -70,6 +70,7 @@ export default function BlogPage() {
         'check-before-borrowing-new-sim-kenya',
         'borrowing-for-stock-can-leave-business-worse-off-kenya',
         'fastest-mobile-loan-not-best-kenya',
+        'ksh-5000-loan-ksh-20000-problem-kenya',
       ].includes(p.slug))),
   }));
 
